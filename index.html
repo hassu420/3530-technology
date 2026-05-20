@@ -1,0 +1,1993 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CreditCore – The LOS Built for You</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* ===== CSS VARIABLES ===== */
+    :root {
+      --navy: #0b1f3a;
+      --navy-mid: #122848;
+      --blue: #1a6cb8;
+      --blue-light: #2e8de0;
+      --sky: #7bc4f0;
+      --accent: #f0a500;
+      --white: #ffffff;
+      --off-white: #f5f8fc;
+      --text: #2c3e50;
+      --text-muted: #6b7f94;
+      --border: #dde6f0;
+      --radius: 12px;
+      --shadow: 0 8px 40px rgba(11,31,58,0.10);
+      --shadow-lg: 0 20px 60px rgba(11,31,58,0.18);
+    }
+
+    /* ===== RESET ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      color: var(--text);
+      background: var(--white);
+      overflow-x: hidden;
+    }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+    img { max-width: 100%; display: block; }
+
+    /* ===== UTILITY ===== */
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+    .section-label {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--blue-light);
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(32px, 4vw, 52px);
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.15;
+    }
+    .section-title span { color: var(--blue-light); }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--blue);
+      color: var(--white);
+      padding: 14px 32px;
+      border-radius: 50px;
+      font-size: 15px;
+      font-weight: 600;
+      transition: background 0.25s, transform 0.2s, box-shadow 0.25s;
+      box-shadow: 0 4px 20px rgba(26,108,184,0.3);
+    }
+    .btn-primary:hover { background: var(--blue-light); transform: translateY(-2px); box-shadow: 0 8px 30px rgba(26,108,184,0.4); }
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 2px solid var(--white);
+      color: var(--white);
+      padding: 12px 28px;
+      border-radius: 50px;
+      font-size: 15px;
+      font-weight: 600;
+      transition: background 0.25s, color 0.25s;
+    }
+    .btn-outline:hover { background: var(--white); color: var(--navy); }
+
+    /* ===== TOP BAR ===== */
+    .topbar {
+      background: var(--navy);
+      color: rgba(255,255,255,0.75);
+      font-size: 13px;
+      padding: 10px 0;
+    }
+    .topbar-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .topbar-left { display: flex; align-items: center; gap: 24px; }
+    .topbar-right { display: flex; align-items: center; gap: 20px; }
+    .topbar a { color: rgba(255,255,255,0.75); transition: color 0.2s; }
+    .topbar a:hover { color: var(--white); }
+    .topbar-icon { display: flex; align-items: center; gap: 6px; }
+    .topbar-icon svg { width: 14px; height: 14px; fill: var(--sky); flex-shrink: 0; }
+    .topbar-socials { display: flex; gap: 12px; }
+    .topbar-socials a {
+      width: 28px; height: 28px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      transition: background 0.2s;
+    }
+    .topbar-socials a:hover { background: var(--blue); }
+    .topbar-socials svg { width: 12px; height: 12px; fill: var(--white); }
+
+    /* ===== NAVBAR ===== */
+    .navbar {
+      background: var(--white);
+      box-shadow: 0 2px 20px rgba(11,31,58,0.08);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      transition: box-shadow 0.3s;
+    }
+    .navbar-inner {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      height: 120px;
+      gap: 24px;
+    }
+    .navbar-logo { display: flex; align-items: center; }
+    .navbar-logo img { height: 110px; width: auto; }
+    .navbar-nav { display: flex; align-items: center; justify-content: center; gap: 36px; }
+    .navbar-nav a {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text);
+      position: relative;
+      padding-bottom: 4px;
+      transition: color 0.2s;
+    }
+    .navbar-nav a::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 0; height: 2px;
+      background: var(--blue);
+      transition: width 0.25s;
+    }
+    .navbar-nav a:hover { color: var(--blue); }
+    .navbar-nav a:hover::after { width: 100%; }
+    .navbar-cta { display: flex; align-items: center; gap: 16px; }
+    .navbar-phone {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 13px; color: var(--text-muted);
+    }
+    .navbar-phone svg { width: 16px; height: 16px; fill: var(--blue); }
+    .navbar-phone strong { color: var(--navy); font-size: 14px; }
+    .navbar-menu-btn {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+    }
+    .navbar-menu-btn span { display: block; width: 24px; height: 2px; background: var(--navy); border-radius: 2px; transition: all 0.3s; }
+
+    /* ===== MOBILE MENU ===== */
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 0; right: -100%;
+      width: min(320px, 85vw);
+      height: 100vh;
+      background: var(--white);
+      box-shadow: -8px 0 40px rgba(11,31,58,0.15);
+      z-index: 200;
+      transition: right 0.35s cubic-bezier(0.4,0,0.2,1);
+      flex-direction: column;
+      padding: 32px 24px;
+    }
+    .mobile-menu.open { right: 0; display: flex; }
+    .mobile-menu-close {
+      align-self: flex-end;
+      background: none; border: none; cursor: pointer;
+      width: 36px; height: 36px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .mobile-menu-close svg { width: 20px; height: 20px; stroke: var(--navy); stroke-width: 2; fill: none; }
+    .mobile-menu-logo { margin: 24px 0; }
+    .mobile-menu-logo img { height: 38px; }
+    .mobile-menu nav { display: flex; flex-direction: column; gap: 4px; }
+    .mobile-menu nav a {
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--text);
+      transition: background 0.2s, color 0.2s;
+    }
+    .mobile-menu nav a:hover { background: var(--off-white); color: var(--blue); }
+    .mobile-overlay {
+      display: none;
+      position: fixed; inset: 0;
+      background: rgba(11,31,58,0.5);
+      z-index: 199;
+    }
+    .mobile-overlay.open { display: block; }
+
+    /* ===== HERO ===== */
+    .hero {
+      background: #0b1f3a;
+      position: relative;
+      overflow: hidden;
+      min-height: 720px;
+    }
+    /* Subtle background wave/line pattern like FinBest */
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 75% 45%, rgba(26,108,184,0.18) 0%, transparent 45%),
+        radial-gradient(circle at 10% 90%, rgba(46,141,224,0.10) 0%, transparent 40%);
+      pointer-events: none;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 800' preserveAspectRatio='none'%3E%3Cpath d='M0,400 Q300,300 600,420 T1200,380' stroke='rgba(255,255,255,0.04)' stroke-width='1' fill='none'/%3E%3Cpath d='M0,500 Q400,380 800,520 T1200,460' stroke='rgba(255,255,255,0.03)' stroke-width='1' fill='none'/%3E%3C/svg%3E");
+      background-size: cover;
+      pointer-events: none;
+    }
+    .hero-shapes { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 1; }
+
+    /* Decorative circles & quarter-shapes around the hero photo */
+    .hero-shape-quarter-tl {
+      position: absolute;
+      width: 110px; height: 110px;
+      top: 130px;
+      right: 8%;
+      background: var(--sky);
+      border-radius: 0 0 0 110px;
+      opacity: 0.95;
+    }
+    .hero-shape-quarter-br {
+      position: absolute;
+      width: 110px; height: 110px;
+      bottom: 120px;
+      right: calc(50% - 290px);
+      background: var(--blue);
+      border-radius: 110px 0 0 0;
+    }
+    .hero-shape-circle-lg {
+      position: absolute;
+      width: 240px; height: 240px;
+      bottom: -60px;
+      right: 18%;
+      border: 1px solid rgba(123,196,240,0.25);
+      border-radius: 50%;
+    }
+    .hero-shape-dot-yellow {
+      position: absolute;
+      width: 16px; height: 16px;
+      bottom: 220px; left: 48%;
+      background: var(--accent);
+      border-radius: 50%;
+    }
+    .hero-shape-dot-blue {
+      position: absolute;
+      width: 12px; height: 12px;
+      top: 200px; left: 52%;
+      background: var(--sky);
+      border-radius: 50%;
+      opacity: 0.6;
+    }
+    .hero-shape-arrow {
+      position: absolute;
+      bottom: 280px;
+      right: 4%;
+      width: 44px; height: 44px;
+      background: var(--blue);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 5;
+    }
+    .hero-shape-arrow svg { width: 18px; height: 18px; stroke: white; stroke-width: 2.5; fill: none; }
+
+    .hero-inner {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      align-items: center;
+      gap: 60px;
+      min-height: 720px;
+      padding: 80px 0 100px;
+      position: relative;
+      z-index: 2;
+    }
+    .hero-content { color: var(--white); }
+    .hero-label {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.75);
+      margin-bottom: 24px;
+    }
+    .hero-title {
+      font-family: 'DM Sans', sans-serif;
+      font-size: clamp(42px, 5.4vw, 76px);
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -1px;
+      margin-bottom: 28px;
+      color: var(--white);
+    }
+    .hero-text {
+      font-size: 16px;
+      line-height: 1.75;
+      color: rgba(255,255,255,0.65);
+      max-width: 520px;
+      margin-bottom: 44px;
+    }
+    .hero-actions { display: flex; align-items: center; gap: 32px; flex-wrap: wrap; }
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--blue);
+      color: var(--white);
+      padding: 16px 28px;
+      border-radius: 50px;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      transition: background 0.25s, transform 0.2s, box-shadow 0.25s;
+      box-shadow: 0 8px 24px rgba(26,108,184,0.35);
+    }
+    .hero-cta:hover { background: var(--blue-light); transform: translateY(-2px); }
+    .hero-cta-plus {
+      width: 22px; height: 22px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.18);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px;
+      line-height: 1;
+    }
+    .hero-phone {
+      display: flex; align-items: center; gap: 14px;
+      color: rgba(255,255,255,0.85);
+    }
+    .hero-phone-icon {
+      width: 48px; height: 48px;
+      background: var(--blue);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      position: relative;
+    }
+    .hero-phone-icon::after {
+      content: '24';
+      position: absolute;
+      top: -4px; right: -4px;
+      background: var(--accent);
+      color: var(--navy);
+      font-size: 9px;
+      font-weight: 700;
+      padding: 2px 4px;
+      border-radius: 8px;
+      line-height: 1;
+    }
+    .hero-phone-icon svg { width: 18px; height: 18px; fill: var(--white); }
+    .hero-phone-text { font-size: 14px; opacity: 0.75; margin-bottom: 2px; }
+    .hero-phone-number { font-size: 18px; font-weight: 700; color: var(--white); }
+    .hero-phone-number:hover { color: var(--sky); }
+
+    /* Hero image — arched portrait-style frame matching FinBest */
+    .hero-image-wrap {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 540px;
+    }
+    .hero-img-card {
+      width: 100%;
+      max-width: 520px;
+      aspect-ratio: 1/1.15;
+      /* Top fully rounded arch + slightly rounded bottom corners = the FinBest dome */
+      border-radius: 260px 260px 24px 24px;
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 40px 80px rgba(0,0,0,0.4);
+      background:
+        linear-gradient(135deg, rgba(11,31,58,0.0) 0%, rgba(11,31,58,0.25) 100%),
+        linear-gradient(160deg, #b8d4e8 0%, #5a8fb5 35%, #2c5d8a 75%, #0b3060 100%);
+    }
+    /* Inline SVG illustration: meeting/team around a table */
+    .hero-img-illustration {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+    .hero-img-photo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    /* Subtle blue tint over hero image to keep brand cohesion */
+    .hero-img-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(11,31,58,0.05) 0%, rgba(26,108,184,0.18) 100%);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Slide dots */
+    .hero-dots {
+      display: flex; gap: 8px;
+      position: absolute;
+      bottom: 32px; left: 50%;
+      transform: translateX(-50%);
+      z-index: 5;
+    }
+    .hero-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.3);
+      cursor: pointer;
+      transition: background 0.2s, width 0.2s;
+    }
+    .hero-dot.active { background: var(--white); width: 24px; border-radius: 4px; }
+
+    /* ===== ABOUT ===== */
+    .about { padding: 100px 0; background: var(--white); overflow: hidden; }
+    .about-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .about-image-wrap { position: relative; }
+    .about-img-main {
+      width: 100%;
+      aspect-ratio: 4/5;
+      border-radius: 24px;
+      overflow: hidden;
+      position: relative;
+    }
+    .about-img-main img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+    }
+    .about-img-float {
+      position: absolute;
+      bottom: -28px; right: -28px;
+      width: 48%;
+      aspect-ratio: 1;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 16px 48px rgba(11,31,58,0.2);
+    }
+    .about-img-float img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+    }
+    .about-shape-1 {
+      position: absolute;
+      top: -24px; left: -24px;
+      width: 90px; height: 90px;
+      border: 3px solid var(--blue-light);
+      border-radius: 50%;
+      opacity: 0.3;
+    }
+    .about-shape-2 {
+      position: absolute;
+      top: 40%; right: -16px;
+      width: 32px; height: 32px;
+      background: var(--accent);
+      border-radius: 50%;
+    }
+    .about-content { }
+    .about-list { margin: 28px 0 36px; display: flex; flex-direction: column; gap: 14px; }
+    .about-list li {
+      display: flex; align-items: center; gap: 12px;
+      font-size: 15px; color: var(--text);
+    }
+    .about-list li::before {
+      content: '';
+      width: 20px; height: 20px;
+      background: var(--blue);
+      border-radius: 50%;
+      flex-shrink: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='white'%3E%3Cpath fill-rule='evenodd' d='M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z' clip-rule='evenodd'/%3E%3C/svg%3E");
+      background-size: contain;
+    }
+    .about-desc {
+      font-size: 15px;
+      line-height: 1.8;
+      color: var(--text-muted);
+      margin-bottom: 32px;
+    }
+
+    /* ===== SERVICES ===== */
+    .services { padding: 100px 0; background: var(--off-white); overflow: hidden; }
+    .services-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 56px;
+      gap: 24px;
+    }
+    .services-nav { display: flex; gap: 12px; }
+    .services-nav-btn {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      border: 2px solid var(--border);
+      background: var(--white);
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: all 0.2s;
+      flex-shrink: 0;
+    }
+    .services-nav-btn:hover, .services-nav-btn.active {
+      background: var(--blue); border-color: var(--blue);
+    }
+    .services-nav-btn:hover svg, .services-nav-btn.active svg { stroke: var(--white); }
+    .services-nav-btn svg { width: 18px; height: 18px; stroke: var(--text-muted); stroke-width: 2; fill: none; }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+    .service-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: transform 0.3s, box-shadow 0.3s;
+      cursor: pointer;
+    }
+    .service-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-lg); }
+    .service-card-img {
+      width: 100%;
+      aspect-ratio: 16/9;
+      position: relative;
+      overflow: hidden;
+    }
+    .service-card-img img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s;
+    }
+    .service-card:hover .service-card-img img { transform: scale(1.06); }
+    .service-card-img-label {
+      position: absolute;
+      bottom: 12px; left: 12px;
+      background: var(--blue);
+      color: var(--white);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 20px;
+    }
+    .service-card-body { padding: 24px; }
+    .service-card-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 10px;
+      transition: color 0.2s;
+    }
+    .service-card:hover .service-card-title { color: var(--blue); }
+    .service-card-text { font-size: 14px; color: var(--text-muted); line-height: 1.7; }
+
+    /* ===== PARTNERS / BRAND ===== */
+    .partners { padding: 48px 0; background: var(--white); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .partners-label {
+      text-align: center;
+      font-size: 13px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 32px;
+      font-weight: 600;
+    }
+    .partners-track-wrap { overflow: hidden; }
+    .partners-track {
+      display: flex;
+      gap: 60px;
+      animation: marquee 28s linear infinite;
+      width: max-content;
+    }
+    .partners-track:hover { animation-play-state: paused; }
+    @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    .partner-logo {
+      display: flex; align-items: center; justify-content: center;
+      padding: 12px 32px;
+      background: var(--off-white);
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-muted);
+      white-space: nowrap;
+      letter-spacing: 1px;
+      border: 1px solid var(--border);
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .partner-logo:hover { color: var(--blue); border-color: var(--blue); }
+
+    /* ===== PORTFOLIO / CAPABILITIES ===== */
+    .portfolio { padding: 100px 0; background: var(--off-white); }
+    .portfolio-header { text-align: center; margin-bottom: 48px; }
+    .portfolio-filter {
+      display: flex; gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 48px;
+    }
+    .filter-btn {
+      padding: 8px 22px;
+      border-radius: 50px;
+      border: 1.5px solid var(--border);
+      background: var(--white);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .filter-btn:hover, .filter-btn.active {
+      background: var(--navy); color: var(--white); border-color: var(--navy);
+    }
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+    .portfolio-card {
+      border-radius: var(--radius);
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+      background: var(--navy);
+    }
+    .portfolio-card-inner {
+      aspect-ratio: 16/10;
+      position: relative;
+      overflow: hidden;
+    }
+    .portfolio-card-inner img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s;
+    }
+    .portfolio-card:hover .portfolio-card-inner img { transform: scale(1.06); }
+    .portfolio-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(11,31,58,0.9) 0%, transparent 60%);
+      display: flex; flex-direction: column;
+      justify-content: flex-end;
+      padding: 24px;
+    }
+    .portfolio-tag {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--sky);
+      margin-bottom: 6px;
+    }
+    .portfolio-card-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--white);
+      transition: color 0.2s;
+    }
+    .portfolio-card:hover .portfolio-card-title { color: var(--sky); }
+
+    /* ===== PROCESS ===== */
+    .process { padding: 100px 0; background: var(--white); }
+    .process-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .process-content {}
+    .process-steps { margin-top: 48px; display: flex; flex-direction: column; gap: 0; }
+    .process-step {
+      display: flex;
+      gap: 24px;
+      padding-bottom: 36px;
+      position: relative;
+    }
+    .process-step:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      left: 23px; top: 52px;
+      width: 2px;
+      bottom: 8px;
+      background: var(--border);
+    }
+    .process-step-icon {
+      width: 48px; height: 48px;
+      border-radius: 14px;
+      background: var(--off-white);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      position: relative;
+      z-index: 1;
+      transition: background 0.2s;
+    }
+    .process-step:hover .process-step-icon { background: var(--blue); }
+    .process-step-icon svg { width: 24px; height: 24px; fill: var(--blue); transition: fill 0.2s; }
+    .process-step:hover .process-step-icon svg { fill: var(--white); }
+    .process-step-body {}
+    .process-step-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+    .process-step-text { font-size: 14px; color: var(--text-muted); line-height: 1.7; }
+    .process-stats {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+    .process-stat-card {
+      flex: 1;
+      min-width: 140px;
+      background: var(--navy);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      color: var(--white);
+      text-align: center;
+    }
+    .process-stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 42px;
+      font-weight: 800;
+      color: var(--white);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+    .process-stat-num span { color: var(--sky); font-size: 28px; }
+    .process-stat-label { font-size: 13px; color: rgba(255,255,255,0.6); line-height: 1.4; }
+    .process-image-wrap {
+      display: grid;
+      grid-template-rows: 1fr 1fr;
+      gap: 20px;
+      height: 520px;
+    }
+    .process-img-card {
+      border-radius: var(--radius);
+      overflow: hidden;
+      position: relative;
+    }
+    .process-img-card img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+    }
+    .process-img-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(11,31,58,0.45) 0%, transparent 50%);
+    }
+
+    /* ===== FAQ / CONTACT ===== */
+    .faq { padding: 100px 0; background: linear-gradient(135deg, var(--navy) 0%, #122848 100%); }
+    .faq-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+    .faq-left {}
+    .faq-section-label { color: var(--sky); }
+    .faq-title { color: var(--white); }
+    .faq-desc { color: rgba(255,255,255,0.65); font-size: 15px; line-height: 1.8; margin: 20px 0 36px; }
+    .faq-badges { display: flex; gap: 16px; flex-wrap: wrap; }
+    .faq-badge {
+      display: flex; align-items: center; gap: 14px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: var(--radius);
+      padding: 16px 22px;
+    }
+    .faq-badge-icon {
+      width: 44px; height: 44px;
+      background: var(--blue);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .faq-badge-icon svg { width: 22px; height: 22px; fill: var(--white); }
+    .faq-badge-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--white);
+      line-height: 1;
+    }
+    .faq-badge-num span { color: var(--sky); font-size: 18px; }
+    .faq-badge-label { font-size: 12px; color: rgba(255,255,255,0.6); margin-top: 2px; }
+    .faq-right {}
+    .faq-list { display: flex; flex-direction: column; gap: 0; }
+    .faq-item {
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .faq-question {
+      width: 100%;
+      background: none;
+      border: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 22px 0;
+      cursor: pointer;
+      text-align: left;
+      color: var(--white);
+      font-size: 16px;
+      font-weight: 600;
+      font-family: 'DM Sans', sans-serif;
+      transition: color 0.2s;
+    }
+    .faq-question:hover { color: var(--sky); }
+    .faq-question svg {
+      width: 20px; height: 20px; flex-shrink: 0;
+      stroke: rgba(255,255,255,0.5); stroke-width: 2; fill: none;
+      transition: transform 0.3s;
+    }
+    .faq-item.open .faq-question svg { transform: rotate(45deg); stroke: var(--sky); }
+    .faq-answer {
+      display: none;
+      padding-bottom: 20px;
+      font-size: 14px;
+      color: rgba(255,255,255,0.65);
+      line-height: 1.8;
+    }
+    .faq-item.open .faq-answer { display: block; }
+
+    /* ===== TESTIMONIAL ===== */
+    .testimonials { padding: 100px 0; background: var(--off-white); overflow: hidden; }
+    .testimonials-header { text-align: center; margin-bottom: 56px; }
+    .testimonials-header .section-title { margin-bottom: 0; }
+    .testi-slider { position: relative; }
+    .testi-track {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 28px;
+    }
+    .testi-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 36px;
+      box-shadow: var(--shadow);
+      position: relative;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .testi-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+    .testi-stars { display: flex; gap: 4px; margin-bottom: 20px; }
+    .testi-star { color: var(--accent); font-size: 16px; }
+    .testi-text {
+      font-size: 15px;
+      line-height: 1.8;
+      color: var(--text);
+      margin-bottom: 28px;
+      font-style: italic;
+    }
+    .testi-author { display: flex; align-items: center; gap: 14px; }
+    .testi-avatar {
+      width: 56px; height: 56px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 2px solid var(--off-white);
+      box-shadow: 0 4px 12px rgba(11,31,58,0.12);
+    }
+    .testi-avatar img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+    }
+    .testi-name { font-weight: 700; color: var(--navy); font-size: 15px; }
+    .testi-role { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+    .testi-quote-icon {
+      position: absolute;
+      top: 24px; right: 28px;
+      width: 36px; height: 36px;
+      opacity: 0.08;
+    }
+    .testi-quote-icon svg { width: 100%; height: 100%; fill: var(--navy); }
+
+    /* ===== TEAM ===== */
+    .team { padding: 100px 0; background: var(--white); }
+    .team-header { text-align: center; margin-bottom: 56px; }
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+    .team-card {
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: var(--off-white);
+      text-align: center;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .team-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-lg); }
+    .team-card-img {
+      aspect-ratio: 3/2.5;
+      overflow: hidden;
+      position: relative;
+    }
+    .team-card-img > img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s;
+    }
+    .team-card:hover .team-card-img > img { transform: scale(1.05); }
+    .team-card-socials {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      display: flex; justify-content: center; gap: 8px;
+      padding: 12px;
+      background: linear-gradient(to top, rgba(11,31,58,0.8) 0%, transparent 100%);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .team-card:hover .team-card-socials { opacity: 1; }
+    .team-card-socials a {
+      width: 32px; height: 32px;
+      background: var(--white);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      transition: background 0.2s;
+    }
+    .team-card-socials a:hover { background: var(--sky); }
+    .team-card-socials svg { width: 14px; height: 14px; fill: var(--navy); }
+    .team-card-body { padding: 22px; }
+    .team-card-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 4px;
+      transition: color 0.2s;
+    }
+    .team-card:hover .team-card-name { color: var(--blue); }
+    .team-card-role { font-size: 13px; color: var(--text-muted); }
+
+    /* ===== NEWSLETTER / CTA ===== */
+    .cta { padding: 80px 0; background: var(--navy); }
+    .cta-inner { text-align: center; max-width: 600px; margin: 0 auto; }
+    .cta-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(28px, 4vw, 44px);
+      font-weight: 800;
+      color: var(--white);
+      margin-bottom: 12px;
+      line-height: 1.2;
+    }
+    .cta-sub { font-size: 16px; color: rgba(255,255,255,0.65); margin-bottom: 36px; }
+    .cta-form { display: flex; gap: 0; max-width: 480px; margin: 0 auto; border-radius: 50px; overflow: hidden; box-shadow: 0 8px 32px rgba(0,0,0,0.25); }
+    .cta-input {
+      flex: 1;
+      padding: 16px 24px;
+      border: none;
+      font-size: 14px;
+      font-family: 'DM Sans', sans-serif;
+      outline: none;
+      color: var(--text);
+    }
+    .cta-submit {
+      padding: 16px 28px;
+      background: var(--blue);
+      color: var(--white);
+      border: none;
+      font-size: 14px;
+      font-weight: 700;
+      font-family: 'DM Sans', sans-serif;
+      cursor: pointer;
+      transition: background 0.2s;
+      white-space: nowrap;
+    }
+    .cta-submit:hover { background: var(--blue-light); }
+
+    /* ===== FOOTER ===== */
+    .footer { background: #081829; padding: 64px 0 0; }
+    .footer-inner {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 48px;
+      padding-bottom: 48px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .footer-brand-logo img { height: 40px; margin-bottom: 20px; filter: brightness(10); }
+    .footer-brand-text { font-size: 14px; color: rgba(255,255,255,0.5); line-height: 1.8; margin-bottom: 24px; }
+    .footer-socials { display: flex; gap: 10px; }
+    .footer-socials a {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.15);
+      display: flex; align-items: center; justify-content: center;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .footer-socials a:hover { background: var(--blue); border-color: var(--blue); }
+    .footer-socials svg { width: 14px; height: 14px; fill: rgba(255,255,255,0.6); }
+    .footer-col-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 20px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+    }
+    .footer-links { display: flex; flex-direction: column; gap: 10px; }
+    .footer-links a {
+      font-size: 14px;
+      color: rgba(255,255,255,0.5);
+      transition: color 0.2s, padding-left 0.2s;
+    }
+    .footer-links a:hover { color: var(--sky); padding-left: 4px; }
+    .footer-contact-item {
+      display: flex; align-items: flex-start; gap: 10px;
+      font-size: 14px; color: rgba(255,255,255,0.5);
+      margin-bottom: 14px; line-height: 1.5;
+    }
+    .footer-contact-item svg { width: 16px; height: 16px; fill: var(--sky); flex-shrink: 0; margin-top: 2px; }
+    .footer-bottom {
+      padding: 20px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .footer-bottom p { font-size: 13px; color: rgba(255,255,255,0.35); }
+    .footer-bottom a { color: rgba(255,255,255,0.5); transition: color 0.2s; }
+    .footer-bottom a:hover { color: var(--sky); }
+
+    /* ===== SCROLL TO TOP ===== */
+    .scroll-top {
+      position: fixed;
+      bottom: 32px; right: 32px;
+      width: 44px; height: 44px;
+      background: var(--blue);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 20px rgba(26,108,184,0.4);
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.3s, transform 0.3s;
+      z-index: 50;
+      border: none;
+    }
+    .scroll-top.visible { opacity: 1; pointer-events: all; }
+    .scroll-top:hover { transform: translateY(-3px); }
+    .scroll-top svg { width: 18px; height: 18px; stroke: var(--white); stroke-width: 2; fill: none; }
+
+    /* ===== ANIMATIONS ===== */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeInLeft {
+      from { opacity: 0; transform: translateX(-30px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes fadeInRight {
+      from { opacity: 0; transform: translateX(30px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+    .hero-img-card { animation: float 6s ease-in-out infinite; }
+    .hero-content > * { animation: fadeInLeft 0.7s both; }
+    .hero-content .hero-label { animation-delay: 0.1s; }
+    .hero-content .hero-title { animation-delay: 0.2s; }
+    .hero-content .hero-text { animation-delay: 0.35s; }
+    .hero-content .hero-actions { animation-delay: 0.5s; }
+    .hero-image-wrap { animation: fadeInRight 0.8s 0.3s both; }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 1024px) {
+      .footer-inner { grid-template-columns: 1fr 1fr; }
+      .about-inner, .process-inner { gap: 48px; }
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 768px) {
+      .topbar { display: none; }
+      .navbar-nav, .navbar-cta { display: none; }
+      .navbar-menu-btn { display: flex; }
+      .hero-inner { grid-template-columns: 1fr; text-align: center; padding: 60px 0 80px; gap: 48px; }
+      .hero-text { margin: 0 auto 40px; }
+      .hero-actions { justify-content: center; }
+      .hero-label { margin: 0 auto 20px; }
+      .about-inner { grid-template-columns: 1fr; }
+      .about-img-float { display: none; }
+      .services-header { flex-direction: column; align-items: flex-start; }
+      .services-grid { grid-template-columns: 1fr; }
+      .portfolio-grid { grid-template-columns: 1fr; }
+      .process-inner { grid-template-columns: 1fr; }
+      .process-image-wrap { display: none; }
+      .faq-inner { grid-template-columns: 1fr; }
+      .testi-track { grid-template-columns: 1fr; }
+      .team-grid { grid-template-columns: 1fr 1fr; }
+      .footer-inner { grid-template-columns: 1fr 1fr; gap: 32px; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+    }
+
+    @media (max-width: 480px) {
+      .team-grid { grid-template-columns: 1fr; }
+      .footer-inner { grid-template-columns: 1fr; }
+      .hero-img-card { border-radius: 20px; }
+      .process-stats { flex-direction: column; }
+      .faq-badges { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <div class="topbar">
+    <div class="container">
+      <div class="topbar-inner">
+        <div class="topbar-left">
+          <span class="topbar-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5S10.62 6.5 12 6.5s2.5 1.12 2.5 2.5S13.38 11.5 12 11.5z"/></svg>
+            PO Box 3409, Grapevine, TX 76099
+          </span>
+          <a href="mailto:sales@3530tech.com" class="topbar-icon">
+            <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+            sales@3530tech.com
+          </a>
+        </div>
+        <div class="topbar-right">
+          <div class="topbar-socials">
+            <a href="https://www.linkedin.com/company/3530-technologies" target="_blank" rel="noopener" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            </a>
+            <a href="https://twitter.com/3530tech" target="_blank" rel="noopener" aria-label="Twitter">
+              <svg viewBox="0 0 24 24"><path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/></svg>
+            </a>
+            <a href="https://www.youtube.com/@3530tech" target="_blank" rel="noopener" aria-label="YouTube">
+              <svg viewBox="0 0 24 24"><path d="M23.495 6.205a3.007 3.007 0 00-2.088-2.088c-1.87-.501-9.396-.501-9.396-.501s-7.507-.01-9.396.501A3.007 3.007 0 00.527 6.205a31.247 31.247 0 00-.522 5.805 31.247 31.247 0 00.522 5.783 3.007 3.007 0 002.088 2.088c1.868.502 9.396.502 9.396.502s7.506 0 9.396-.502a3.007 3.007 0 002.088-2.088 31.247 31.247 0 00.5-5.783 31.247 31.247 0 00-.5-5.805zM9.609 15.601V8.408l6.264 3.602z"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <div class="navbar-inner">
+        <a href="#" class="navbar-logo">
+          <img src="assets/logo.png" alt="CreditCore by 3530 Technologies" />
+        </a>
+        <ul class="navbar-nav">
+          <li><a href="#about">About</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#platform">Platform</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="navbar-cta">
+          <div class="navbar-phone">
+            <svg viewBox="0 0 24 24"><path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56-.35-.12-.74-.03-1.01.24l-1.57 1.97c-2.83-1.35-5.48-3.9-6.89-6.83l1.95-1.66c.27-.28.35-.67.24-1.02-.37-1.11-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19C3.65 3 3 3.24 3 3.99 3 13.28 10.73 21 20.01 21c.71 0 .99-.63.99-1.18v-3.45c0-.54-.45-.99-.99-.99z"/></svg>
+            <div>
+              <div class="topbar-icon" style="font-size:11px;color:var(--text-muted);">Need help?</div>
+              <strong>(817) 555-0130</strong>
+            </div>
+          </div>
+          <a href="mailto:sales@3530tech.com" class="btn-primary">Get a Demo</a>
+        </div>
+        <button class="navbar-menu-btn" id="menuToggle" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-overlay" id="mobileOverlay"></div>
+  <div class="mobile-menu" id="mobileMenu">
+    <button class="mobile-menu-close" id="menuClose" aria-label="Close menu">
+      <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+    <div class="mobile-menu-logo">
+      <img src="assets/logo.png" alt="CreditCore" />
+    </div>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#platform">Platform</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div style="margin-top:auto;padding-top:32px;">
+      <a href="mailto:sales@3530tech.com" class="btn-primary" style="width:100%;justify-content:center;">Get a Demo</a>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-shapes">
+      <div class="hero-shape-quarter-tl"></div>
+      <div class="hero-shape-quarter-br"></div>
+      <div class="hero-shape-circle-lg"></div>
+      <div class="hero-shape-dot-yellow"></div>
+      <div class="hero-shape-dot-blue"></div>
+    </div>
+    <div class="hero-shape-arrow" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+    </div>
+    <div class="container">
+      <div class="hero-inner">
+        <div class="hero-content">
+          <div class="hero-label">Be Bank-Ready</div>
+          <h1 class="hero-title">Lend With Confidence<br />Grow With Compliance</h1>
+          <p class="hero-text">
+            CreditCore is the loan origination system built for community banks. We ease the lending burden, automate compliance, and modernize the work your team does every single day.
+          </p>
+          <div class="hero-actions">
+            <a href="mailto:sales@3530tech.com" class="hero-cta">
+              Get Started
+              <span class="hero-cta-plus">+</span>
+            </a>
+            <div class="hero-phone">
+              <div class="hero-phone-icon">
+                <svg viewBox="0 0 24 24"><path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56-.35-.12-.74-.03-1.01.24l-1.57 1.97c-2.83-1.35-5.48-3.9-6.89-6.83l1.95-1.66c.27-.28.35-.67.24-1.02-.37-1.11-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19C3.65 3 3 3.24 3 3.99 3 13.28 10.73 21 20.01 21c.71 0 .99-.63.99-1.18v-3.45c0-.54-.45-.99-.99-.99z"/></svg>
+              </div>
+              <div>
+                <div class="hero-phone-text">Need help?</div>
+                <a href="tel:8175550130" class="hero-phone-number">(817) 555-0130</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-image-wrap">
+          <div class="hero-img-card">
+            <img src="assets/images/hero.jpg" alt="Bank vault and secure banking" class="hero-img-photo" />
+            <!-- Decorative dashboard card overlay -->
+            <svg class="hero-img-illustration" viewBox="0 0 520 600" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" style="display:none;">
+              <defs>
+                <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#dbe9f4"/>
+                  <stop offset="100%" stop-color="#7fa9c8"/>
+                </linearGradient>
+                <linearGradient id="windowGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#f5fbff"/>
+                  <stop offset="100%" stop-color="#cfe0ef"/>
+                </linearGradient>
+                <linearGradient id="tableGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#f1f3f5"/>
+                  <stop offset="100%" stop-color="#c5cdd4"/>
+                </linearGradient>
+              </defs>
+
+              <!-- Office wall / background -->
+              <rect width="520" height="600" fill="url(#bgGrad)"/>
+
+              <!-- Background window panels -->
+              <rect x="40" y="40" width="180" height="240" rx="6" fill="url(#windowGrad)" opacity="0.85"/>
+              <rect x="240" y="40" width="220" height="240" rx="6" fill="url(#windowGrad)" opacity="0.7"/>
+              <line x1="130" y1="40" x2="130" y2="280" stroke="#a9c2d6" stroke-width="2"/>
+              <line x1="350" y1="40" x2="350" y2="280" stroke="#a9c2d6" stroke-width="2"/>
+
+              <!-- Plant pot decoration -->
+              <ellipse cx="470" cy="270" rx="28" ry="6" fill="#5e7d99" opacity="0.4"/>
+              <path d="M470 270 Q450 230 445 200 Q462 215 470 200 Q478 215 495 200 Q490 230 470 270 Z" fill="#3d6b3d"/>
+              <path d="M470 270 Q478 235 488 220 Q485 245 470 270 Z" fill="#4f8a4f"/>
+
+              <!-- Conference table (oval, foreground) -->
+              <ellipse cx="260" cy="470" rx="240" ry="80" fill="url(#tableGrad)"/>
+              <ellipse cx="260" cy="465" rx="240" ry="78" fill="#e8edf2"/>
+
+              <!-- Laptops/papers on the table -->
+              <rect x="200" y="430" width="120" height="70" rx="4" fill="#1a1a2e"/>
+              <rect x="208" y="438" width="104" height="54" rx="2" fill="#2e8de0"/>
+              <rect x="216" y="446" width="40" height="6" rx="1" fill="#ffffff" opacity="0.9"/>
+              <rect x="216" y="458" width="60" height="4" rx="1" fill="#ffffff" opacity="0.6"/>
+              <rect x="216" y="468" width="50" height="4" rx="1" fill="#ffffff" opacity="0.5"/>
+              <rect x="270" y="478" width="34" height="8" rx="1" fill="#7bc4f0"/>
+
+              <!-- Papers -->
+              <rect x="120" y="450" width="56" height="36" rx="2" fill="#ffffff" transform="rotate(-8 148 468)"/>
+              <rect x="128" y="458" width="40" height="2" fill="#cad8e3" transform="rotate(-8 148 468)"/>
+              <rect x="128" y="464" width="30" height="2" fill="#cad8e3" transform="rotate(-8 148 468)"/>
+              <rect x="128" y="470" width="36" height="2" fill="#cad8e3" transform="rotate(-8 148 468)"/>
+
+              <rect x="340" y="448" width="58" height="38" rx="2" fill="#ffffff" transform="rotate(6 369 467)"/>
+              <rect x="350" y="456" width="36" height="2" fill="#cad8e3" transform="rotate(6 369 467)"/>
+              <rect x="350" y="463" width="42" height="2" fill="#cad8e3" transform="rotate(6 369 467)"/>
+              <rect x="350" y="470" width="28" height="2" fill="#cad8e3" transform="rotate(6 369 467)"/>
+
+              <!-- Person 1 (left, light brown sweater) -->
+              <g>
+                <!-- chair back -->
+                <rect x="80" y="370" width="80" height="120" rx="14" fill="#2c3e50" opacity="0.25"/>
+                <!-- body -->
+                <path d="M75 470 Q75 380 120 380 Q165 380 165 470 Z" fill="#a87850"/>
+                <!-- shirt collar -->
+                <path d="M105 390 L120 410 L135 390 Z" fill="#f5f0e8"/>
+                <!-- neck -->
+                <rect x="112" y="345" width="16" height="22" fill="#d4a574"/>
+                <!-- head -->
+                <circle cx="120" cy="330" r="28" fill="#d4a574"/>
+                <!-- hair -->
+                <path d="M95 320 Q95 295 120 295 Q145 295 145 320 Q145 312 138 308 Q130 305 120 308 Q108 305 102 312 Q95 318 95 320 Z" fill="#2c1810"/>
+                <!-- ears -->
+                <ellipse cx="95" cy="332" rx="4" ry="6" fill="#c89968"/>
+                <ellipse cx="145" cy="332" rx="4" ry="6" fill="#c89968"/>
+              </g>
+
+              <!-- Person 2 (center, dark jacket, leaning forward) -->
+              <g>
+                <rect x="200" y="360" width="120" height="120" rx="14" fill="#2c3e50" opacity="0.3"/>
+                <!-- body -->
+                <path d="M195 470 Q195 370 260 370 Q325 370 325 470 Z" fill="#3a4a5c"/>
+                <!-- shirt -->
+                <path d="M230 400 L260 430 L290 400 L290 470 L230 470 Z" fill="#e8e2d4"/>
+                <!-- tie / accent -->
+                <path d="M255 408 L265 408 L262 440 L258 440 Z" fill="#1a6cb8"/>
+                <!-- neck -->
+                <rect x="252" y="335" width="16" height="22" fill="#b87a4f"/>
+                <!-- head -->
+                <circle cx="260" cy="318" r="30" fill="#b87a4f"/>
+                <!-- hair (curly) -->
+                <path d="M230 308 Q228 285 245 280 Q255 270 270 275 Q285 273 290 285 Q294 295 290 308 Q288 300 280 298 Q272 296 265 300 Q255 297 245 302 Q235 305 230 308 Z" fill="#1a0f08"/>
+                <circle cx="240" cy="292" r="5" fill="#1a0f08"/>
+                <circle cx="280" cy="290" r="5" fill="#1a0f08"/>
+                <circle cx="252" cy="282" r="4" fill="#1a0f08"/>
+                <circle cx="272" cy="280" r="4" fill="#1a0f08"/>
+                <!-- arm (gesturing) -->
+                <path d="M285 410 Q320 415 335 440 Q340 450 332 458 L320 455 Q315 442 295 432 Z" fill="#3a4a5c"/>
+              </g>
+
+              <!-- Person 3 (right, light green/sage shirt) -->
+              <g>
+                <rect x="360" y="370" width="80" height="120" rx="14" fill="#2c3e50" opacity="0.25"/>
+                <!-- body -->
+                <path d="M355 470 Q355 380 400 380 Q445 380 445 470 Z" fill="#a8b89a"/>
+                <!-- collar -->
+                <path d="M385 392 L400 412 L415 392 Z" fill="#f0e8d8"/>
+                <!-- neck -->
+                <rect x="392" y="345" width="16" height="22" fill="#d4a574"/>
+                <!-- head -->
+                <circle cx="400" cy="330" r="28" fill="#d4a574"/>
+                <!-- hair (longer, wavy) -->
+                <path d="M375 318 Q373 295 395 290 Q410 285 422 295 Q430 305 428 322 Q425 318 420 320 L420 350 Q420 360 425 365 Q420 360 415 358 L415 325 Q410 320 405 322 Q395 320 388 325 L388 358 Q385 360 380 365 Q385 358 380 350 L380 322 Q377 320 375 318 Z" fill="#5a3a20"/>
+                <!-- earring -->
+                <circle cx="377" cy="334" r="2" fill="#f0a500"/>
+                <circle cx="423" cy="334" r="2" fill="#f0a500"/>
+              </g>
+
+              <!-- Floor shadow -->
+              <ellipse cx="260" cy="555" rx="220" ry="15" fill="#0b1f3a" opacity="0.2"/>
+
+              <!-- Dashboard chart popping up (foreground UI) -->
+              <g transform="translate(50, 380)">
+                <rect width="80" height="60" rx="6" fill="#ffffff" stroke="#dde6f0" stroke-width="1"/>
+                <rect x="8" y="8" width="40" height="6" rx="2" fill="#1a6cb8"/>
+                <rect x="8" y="20" width="64" height="3" rx="1" fill="#dde6f0"/>
+                <!-- mini bars -->
+                <rect x="10" y="32" width="6" height="18" fill="#2e8de0"/>
+                <rect x="22" y="28" width="6" height="22" fill="#1a6cb8"/>
+                <rect x="34" y="36" width="6" height="14" fill="#7bc4f0"/>
+                <rect x="46" y="30" width="6" height="20" fill="#2e8de0"/>
+                <rect x="58" y="34" width="6" height="16" fill="#1a6cb8"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="container">
+      <div class="about-inner">
+        <div class="about-image-wrap">
+          <div class="about-shape-1"></div>
+          <div class="about-shape-2"></div>
+          <div class="about-img-main">
+            <img src="assets/images/about-main.jpg" alt="Bank lending professional consulting with client" />
+          </div>
+          <div class="about-img-float">
+            <img src="assets/images/about-float.jpg" alt="Financial documents and calculator" />
+          </div>
+        </div>
+
+        <div class="about-content">
+          <p class="section-label">About Us</p>
+          <h2 class="section-title">Solutions That Make <span>a Difference</span></h2>
+          <p class="about-desc">
+            Community banks run on relationships. CreditCore keeps those relationships at the center — giving lenders modern tools without the complexity. One platform for consumer, small business, and SBA lending, configured around how you actually work.
+          </p>
+          <ul class="about-list">
+            <li>Automates compliance tasks so lenders focus on clients</li>
+            <li>Reduces redundant data entry across systems</li>
+            <li>Online applications accepted from any device, instantly</li>
+            <li>Configurable to your specific lending policies</li>
+          </ul>
+          <a href="mailto:sales@3530tech.com" class="btn-primary">Learn More</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="services" id="services">
+    <div class="container">
+      <div class="services-header">
+        <div>
+          <p class="section-label">Our Services</p>
+          <h2 class="section-title">Lending solutions that<br /><span>work for your bank</span></h2>
+        </div>
+        <div class="services-nav">
+          <button class="services-nav-btn active" aria-label="Previous">
+            <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <button class="services-nav-btn" aria-label="Next">
+            <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-card-img">
+            <img src="assets/images/service-1.jpg" alt="Consumer lending consultation" />
+            <span class="service-card-img-label">Consumer</span>
+          </div>
+          <div class="service-card-body">
+            <h3 class="service-card-title">Consumer Lending</h3>
+            <p class="service-card-text">Streamlined origination for individual borrowers. Auto loans, personal loans, home equity — all managed in one place with automated compliance checks and instant decisions.</p>
+          </div>
+        </div>
+        <div class="service-card">
+          <div class="service-card-img">
+            <img src="assets/images/service-2.jpg" alt="Small business owner reviewing finances" />
+            <span class="service-card-img-label">Small Business</span>
+          </div>
+          <div class="service-card-body">
+            <h3 class="service-card-title">Small Business Lending</h3>
+            <p class="service-card-text">Support your small business clients with a dedicated origination workflow. SBA and conventional business loans handled in the same platform your team already uses.</p>
+          </div>
+        </div>
+        <div class="service-card">
+          <div class="service-card-img">
+            <img src="assets/images/service-3.jpg" alt="Online banking on mobile device" />
+            <span class="service-card-img-label">Online</span>
+          </div>
+          <div class="service-card-body">
+            <h3 class="service-card-title">Online Web Lending</h3>
+            <p class="service-card-text">Let customers apply from any device, any time. Applications arrive instantly in your queue, with text and email communication built in so borrowers stay informed every step of the way.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PARTNERS (scrolling logos) -->
+  <section class="partners">
+    <div class="container">
+      <p class="partners-label">Trusted by community banks across the country</p>
+      <div class="partners-track-wrap">
+        <div class="partners-track">
+          <div class="partner-logo">Extraco Bank</div>
+          <div class="partner-logo">IBM Cloud</div>
+          <div class="partner-logo">SBA Lenders</div>
+          <div class="partner-logo">Community First</div>
+          <div class="partner-logo">Capterra Verified</div>
+          <div class="partner-logo">FDIC Compliant</div>
+          <!-- duplicate for seamless loop -->
+          <div class="partner-logo">Extraco Bank</div>
+          <div class="partner-logo">IBM Cloud</div>
+          <div class="partner-logo">SBA Lenders</div>
+          <div class="partner-logo">Community First</div>
+          <div class="partner-logo">Capterra Verified</div>
+          <div class="partner-logo">FDIC Compliant</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLATFORM / PORTFOLIO -->
+  <section class="portfolio" id="platform">
+    <div class="container">
+      <div class="portfolio-header">
+        <p class="section-label">Our Platform</p>
+        <h2 class="section-title">One platform. Every<br /><span>loan type you need.</span></h2>
+      </div>
+      <div class="portfolio-filter">
+        <button class="filter-btn active">All</button>
+        <button class="filter-btn">Compliance</button>
+        <button class="filter-btn">Efficiency</button>
+        <button class="filter-btn">Cloud</button>
+        <button class="filter-btn">Integrations</button>
+      </div>
+      <div class="portfolio-grid">
+        <div class="portfolio-card">
+          <div class="portfolio-card-inner">
+            <img src="assets/images/portfolio-1.jpg" alt="Compliance audit dashboard" />
+            <div class="portfolio-overlay">
+              <div class="portfolio-tag">Compliance</div>
+              <div class="portfolio-card-title">Fair Lending & Audit Dashboards</div>
+            </div>
+          </div>
+        </div>
+        <div class="portfolio-card">
+          <div class="portfolio-card-inner">
+            <img src="assets/images/portfolio-2.jpg" alt="Analytics charts on screen" />
+            <div class="portfolio-overlay">
+              <div class="portfolio-tag">Efficiency</div>
+              <div class="portfolio-card-title">Automated Decision Engines</div>
+            </div>
+          </div>
+        </div>
+        <div class="portfolio-card">
+          <div class="portfolio-card-inner">
+            <img src="assets/images/portfolio-3.jpg" alt="Cloud server infrastructure" />
+            <div class="portfolio-overlay">
+              <div class="portfolio-tag">Cloud</div>
+              <div class="portfolio-card-title">IBM Cloud Infrastructure</div>
+            </div>
+          </div>
+        </div>
+        <div class="portfolio-card">
+          <div class="portfolio-card-inner">
+            <img src="assets/images/portfolio-4.jpg" alt="Data integrations and connected systems" />
+            <div class="portfolio-overlay">
+              <div class="portfolio-tag">Integrations</div>
+              <div class="portfolio-card-title">Seamless Third-Party Connections</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="process">
+    <div class="container">
+      <div class="process-inner">
+        <div class="process-content">
+          <p class="section-label">How It Works</p>
+          <h2 class="section-title">A smarter way<br /><span>to originate loans</span></h2>
+          <div class="process-steps">
+            <div class="process-step">
+              <div class="process-step-icon">
+                <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+              </div>
+              <div class="process-step-body">
+                <div class="process-step-title">Configured for your policies</div>
+                <p class="process-step-text">We set up the platform around how your bank actually lends — not the other way around. Consumer, small business, and SBA products, all in one system.</p>
+              </div>
+            </div>
+            <div class="process-step">
+              <div class="process-step-icon">
+                <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg>
+              </div>
+              <div class="process-step-body">
+                <div class="process-step-title">Compliance built in, not bolted on</div>
+                <p class="process-step-text">Fair lending dashboards, automated compliance tasks, and exportable audit reports come standard. Your examiners will notice the difference.</p>
+              </div>
+            </div>
+            <div class="process-step">
+              <div class="process-step-icon">
+                <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm-7 3c1.38 0 2.5 1.12 2.5 2.5S14.38 12 13 12s-2.5-1.12-2.5-2.5S11.62 7 13 7zm-6 9.5c0-2.33 4.67-3.5 7-3.5s7 1.17 7 3.5V18H7v-1.5z"/></svg>
+              </div>
+              <div class="process-step-body">
+                <div class="process-step-title">Support that feels like a partnership</div>
+                <p class="process-step-text">Phone support, online help, and product training from people who know the system. Clients describe it as more like a partnership than a typical vendor relationship.</p>
+              </div>
+            </div>
+          </div>
+          <div class="process-stats">
+            <div class="process-stat-card">
+              <div class="process-stat-num">20<span>+</span></div>
+              <div class="process-stat-label">Years in Loan<br />Origination Systems</div>
+            </div>
+            <div class="process-stat-card" style="background: var(--blue);">
+              <div class="process-stat-num">500<span>+</span></div>
+              <div class="process-stat-label">Community Bank<br />Loans Processed</div>
+            </div>
+          </div>
+        </div>
+        <div class="process-image-wrap">
+          <div class="process-img-card">
+            <img src="assets/images/process-1.jpg" alt="Banker meeting with client" />
+            <div class="process-img-overlay"></div>
+          </div>
+          <div class="process-img-card">
+            <img src="assets/images/process-2.jpg" alt="Team reviewing strategy on laptop" />
+            <div class="process-img-overlay"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ / CONTACT -->
+  <section class="faq" id="faq">
+    <div class="container">
+      <div class="faq-inner">
+        <div class="faq-left">
+          <p class="section-label faq-section-label">Ask Anything</p>
+          <h2 class="section-title faq-title">You can contact<br /><span style="color:var(--sky);">us for any question</span></h2>
+          <p class="faq-desc">
+            Whether you're evaluating a new LOS or just want to see how CreditCore compares to what you're using now, we're happy to talk through it. No pressure, no sales script.
+          </p>
+          <div class="faq-badges">
+            <div class="faq-badge">
+              <div class="faq-badge-icon">
+                <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/></svg>
+              </div>
+              <div>
+                <div class="faq-badge-num">20<span>+</span></div>
+                <div class="faq-badge-label">Years Experience</div>
+              </div>
+            </div>
+            <div class="faq-badge">
+              <div class="faq-badge-icon">
+                <svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+              </div>
+              <div>
+                <div class="faq-badge-num">500<span>+</span></div>
+                <div class="faq-badge-label">Happy Clients</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="faq-right">
+          <div class="faq-list">
+            <div class="faq-item">
+              <button class="faq-question">
+                What is a Loan Origination System (LOS)?
+                <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </button>
+              <div class="faq-answer">A Loan Origination System is software that manages the entire loan application process — from initial application and document collection through underwriting, compliance review, and final approval. CreditCore is an LOS purpose-built for community banks.</div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-question">
+                What loan types does CreditCore support?
+                <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </button>
+              <div class="faq-answer">CreditCore handles consumer lending, small business loans, and SBA loans — all within a single unified platform. You can configure each product type to match your bank's specific policies and underwriting guidelines.</div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-question">
+                How does CreditCore handle compliance?
+                <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </button>
+              <div class="faq-answer">Compliance is built into the platform, not added afterward. Fair lending audit dashboards, automated compliance workflows, and exportable reports are all standard features. Regular independent security audits keep the platform in good standing with regulators.</div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-question">
+                Where is CreditCore hosted?
+                <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </button>
+              <div class="faq-answer">CreditCore runs on IBM Cloud infrastructure, which means your IT team doesn't carry the burden of patch management or uptime monitoring. We handle it. Independent security audits are performed regularly to maintain compliance certifications.</div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-question">
+                What does implementation look like?
+                <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </button>
+              <div class="faq-answer">We configure the system to your lending policies before go-live, so you're not starting from a generic template. Our team provides training, responsive support throughout rollout, and stays available well after you're live.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials" id="testimonials">
+    <div class="container">
+      <div class="testimonials-header">
+        <p class="section-label">Client Testimonials</p>
+        <h2 class="section-title">What banks say about<br /><span>working with us</span></h2>
+      </div>
+      <div class="testi-track">
+        <div class="testi-card">
+          <div class="testi-quote-icon"><svg viewBox="0 0 24 24"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/></svg></div>
+          <div class="testi-stars">
+            <span class="testi-star">&#9733;</span><span class="testi-star">&#9733;</span><span class="testi-star">&#9733;</span><span class="testi-star">&#9733;</span><span class="testi-star">&#9733;</span>
+          </div>
+          <p class="testi-text">"Switching to CreditCore took us to a new level of efficiency and productivity with a modern solution that is extremely user-friendly."</p>
+          <div class="testi-author">
+            <div class="testi-avatar"><img src="assets/images/testi-1.jpg" alt="Senior VP at Extraco Bank" /></div>
+            <div>
+              <div class="testi-name">Senior Vice President</div>
+              <div class="testi-role">Extraco Bank</div>
+            </div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-quote-icon"><svg viewBox="0 0 24 24"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/></svg></div>
+          <div class="testi-stars">
+            <span class="testi-star">&#9733;</span><span class="testi-star">&#9733;</span><span class="testi-star">&#9733;</span><span class="testi-star">&#9733;</span><span class="testi-star">&#9733;</span>
+          </div>
+          <p class="testi-text">"The customer support is more like a partnership than a normal vendor relationship. That means a lot when you're rolling out new software bank-wide."</p>
+          <div class="testi-author">
+            <div class="testi-avatar"><img src="assets/images/testi-2.jpg" alt="Bobby Adkins, CEO of 3530 Technologies" /></div>
+            <div>
+              <div class="testi-name">Bobby Adkins</div>
+              <div class="testi-role">CEO, 3530 Technologies</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEAM -->
+  <section class="team">
+    <div class="container">
+      <div class="team-header">
+        <p class="section-label">Our Team</p>
+        <h2 class="section-title">Two decades of lending<br /><span>expertise behind every decision</span></h2>
+      </div>
+      <div class="team-grid">
+        <div class="team-card">
+          <div class="team-card-img">
+            <img src="assets/images/team-1.jpg" alt="Bobby Adkins, CEO" />
+            <div class="team-card-socials">
+              <a href="https://www.linkedin.com/company/3530-technologies" target="_blank" aria-label="LinkedIn">
+                <svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+              </a>
+            </div>
+          </div>
+          <div class="team-card-body">
+            <div class="team-card-name">Bobby Adkins</div>
+            <div class="team-card-role">CEO & Founder</div>
+          </div>
+        </div>
+        <div class="team-card">
+          <div class="team-card-img">
+            <img src="assets/images/team-2.jpg" alt="Lending operations lead" />
+            <div class="team-card-socials">
+              <a href="https://www.linkedin.com/company/3530-technologies" target="_blank" aria-label="LinkedIn">
+                <svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+              </a>
+            </div>
+          </div>
+          <div class="team-card-body">
+            <div class="team-card-name">Lending Operations</div>
+            <div class="team-card-role">Platform Configuration</div>
+          </div>
+        </div>
+        <div class="team-card">
+          <div class="team-card-img">
+            <img src="assets/images/team-3.jpg" alt="Client success lead" />
+            <div class="team-card-socials">
+              <a href="https://www.linkedin.com/company/3530-technologies" target="_blank" aria-label="LinkedIn">
+                <svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+              </a>
+            </div>
+          </div>
+          <div class="team-card-body">
+            <div class="team-card-name">Client Success</div>
+            <div class="team-card-role">Support & Training</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA / NEWSLETTER -->
+  <section class="cta" id="contact">
+    <div class="container">
+      <div class="cta-inner">
+        <h2 class="cta-title">See CreditCore<br />in action</h2>
+        <p class="cta-sub">Drop your email and we'll reach out to schedule a live demo — no obligation, no hard sell.</p>
+        <form class="cta-form" onsubmit="handleCTASubmit(event)">
+          <input type="email" class="cta-input" placeholder="your@bank.com" required aria-label="Email address" />
+          <button type="submit" class="cta-submit">Request Demo</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div>
+          <div class="footer-brand-logo">
+            <img src="assets/logo.png" alt="CreditCore" />
+          </div>
+          <p class="footer-brand-text">CreditCore is the loan origination system built for community banks. Compliance-focused, cloud-based, and configured to how you lend.</p>
+          <div class="footer-socials">
+            <a href="https://www.linkedin.com/company/3530-technologies" target="_blank" rel="noopener" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            </a>
+            <a href="https://twitter.com/3530tech" target="_blank" rel="noopener" aria-label="Twitter">
+              <svg viewBox="0 0 24 24"><path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/></svg>
+            </a>
+            <a href="https://www.youtube.com/@3530tech" target="_blank" rel="noopener" aria-label="YouTube">
+              <svg viewBox="0 0 24 24"><path d="M23.495 6.205a3.007 3.007 0 00-2.088-2.088c-1.87-.501-9.396-.501-9.396-.501s-7.507-.01-9.396.501A3.007 3.007 0 00.527 6.205a31.247 31.247 0 00-.522 5.805 31.247 31.247 0 00.522 5.783 3.007 3.007 0 002.088 2.088c1.868.502 9.396.502 9.396.502s7.506 0 9.396-.502a3.007 3.007 0 002.088-2.088 31.247 31.247 0 00.5-5.783 31.247 31.247 0 00-.5-5.805zM9.609 15.601V8.408l6.264 3.602z"/></svg>
+            </a>
+          </div>
+        </div>
+        <div>
+          <div class="footer-col-title">Services</div>
+          <div class="footer-links">
+            <a href="#services">Consumer Lending</a>
+            <a href="#services">Small Business Lending</a>
+            <a href="#services">Online Web Lending</a>
+            <a href="#platform">Compliance Tools</a>
+            <a href="#platform">Integrations</a>
+          </div>
+        </div>
+        <div>
+          <div class="footer-col-title">Company</div>
+          <div class="footer-links">
+            <a href="#about">About Us</a>
+            <a href="#testimonials">Testimonials</a>
+            <a href="#faq">FAQ</a>
+            <a href="https://www.3530tech.com/" target="_blank" rel="noopener">Privacy Policy</a>
+            <a href="mailto:sales@3530tech.com">Contact</a>
+          </div>
+        </div>
+        <div>
+          <div class="footer-col-title">Contact</div>
+          <div class="footer-contact-item">
+            <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5S10.62 6.5 12 6.5s2.5 1.12 2.5 2.5S13.38 11.5 12 11.5z"/></svg>
+            PO Box 3409<br />Grapevine, TX 76099
+          </div>
+          <div class="footer-contact-item">
+            <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+            <a href="mailto:sales@3530tech.com" style="color:rgba(255,255,255,0.5);">sales@3530tech.com</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2024 3530 Technologies LLC. All Rights Reserved.</p>
+        <p><a href="https://www.3530tech.com/">Privacy Policy</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SCROLL TO TOP -->
+  <button class="scroll-top" id="scrollTop" aria-label="Back to top">
+    <svg viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
+
+  <!-- JAVASCRIPT -->
+  <script>
+    // Mobile menu
+    const menuToggle = document.getElementById('menuToggle');
+    const menuClose = document.getElementById('menuClose');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const mobileOverlay = document.getElementById('mobileOverlay');
+
+    function openMenu() {
+      mobileMenu.classList.add('open');
+      mobileOverlay.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeMenu() {
+      mobileMenu.classList.remove('open');
+      mobileOverlay.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+    menuToggle.addEventListener('click', openMenu);
+    menuClose.addEventListener('click', closeMenu);
+    mobileOverlay.addEventListener('click', closeMenu);
+    mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
+
+    // Scroll-to-top
+    const scrollTopBtn = document.getElementById('scrollTop');
+    window.addEventListener('scroll', () => {
+      scrollTopBtn.classList.toggle('visible', window.scrollY > 400);
+    });
+    scrollTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    // Sticky navbar shadow
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.style.boxShadow = window.scrollY > 10
+        ? '0 4px 30px rgba(11,31,58,0.14)'
+        : '0 2px 20px rgba(11,31,58,0.08)';
+    });
+
+    // FAQ accordion
+    document.querySelectorAll('.faq-question').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = btn.parentElement;
+        const isOpen = item.classList.contains('open');
+        document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+        if (!isOpen) item.classList.add('open');
+      });
+    });
+
+    // Services nav buttons (visual only)
+    document.querySelectorAll('.services-nav-btn').forEach(btn => {
+      btn.addEventListener('click', function() {
+        document.querySelectorAll('.services-nav-btn').forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+      });
+    });
+
+    // Portfolio filter buttons
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', function() {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+      });
+    });
+
+    // Hero dots
+    document.querySelectorAll('.hero-dot').forEach((dot, i) => {
+      dot.addEventListener('click', function() {
+        document.querySelectorAll('.hero-dot').forEach(d => d.classList.remove('active'));
+        this.classList.add('active');
+      });
+    });
+    // Auto-rotate hero dots
+    let dotIndex = 0;
+    setInterval(() => {
+      const dots = document.querySelectorAll('.hero-dot');
+      dots.forEach(d => d.classList.remove('active'));
+      dotIndex = (dotIndex + 1) % dots.length;
+      dots[dotIndex].classList.add('active');
+    }, 4000);
+
+    // CTA form
+    function handleCTASubmit(e) {
+      e.preventDefault();
+      const input = e.target.querySelector('input');
+      const btn = e.target.querySelector('button');
+      btn.textContent = 'Sent!';
+      btn.style.background = '#16a34a';
+      input.value = '';
+      setTimeout(() => {
+        btn.textContent = 'Request Demo';
+        btn.style.background = '';
+      }, 3000);
+    }
+
+    // Scroll-reveal via IntersectionObserver
+    const revealEls = document.querySelectorAll(
+      '.service-card, .portfolio-card, .process-step, .testi-card, .team-card, .about-inner, .process-inner, .faq-inner'
+    );
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    revealEls.forEach((el, i) => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(24px)';
+      el.style.transition = `opacity 0.6s ${i * 0.06}s, transform 0.6s ${i * 0.06}s`;
+      observer.observe(el);
+    });
+  </script>
+</body>
+</html>
